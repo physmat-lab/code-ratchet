@@ -1,0 +1,26 @@
+name: 'PhysMat Lab Code Ratchet (AI Agent Quality Gate)'
+description: 'Zero-dependency Python AST high-water-mark gate blocking AI coding agents from faking tests, deleting coverage, or creating circular imports.'
+branding:
+  icon: 'shield'
+  color: 'yellow'
+inputs:
+  target_path:
+    description: 'Directory to audit'
+    required: false
+    default: '.'
+  hwm_file:
+    description: 'Path to ratchet high-water-mark JSON lockfile'
+    required: false
+    default: 'ratchet_hwm.json'
+runs:
+  using: 'composite'
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Run PhysMat Lab Code Ratchet
+      shell: bash
+      run: |
+        PYTHONPATH="${{ github.action_path }}/src" python3 -m code_ratchet.cli "${{ inputs.target_path }}" --hwm "${{ inputs.hwm_file }}" --check
+        echo "### PhysMat Lab Code Ratchet PASS" >> "$GITHUB_STEP_SUMMARY"
+        echo "Protected by [PhysMat Lab](https://physmatlab.com/?utm_source=github_action&utm_campaign=code_ratchet) — deterministic AI engineering tools." >> "$GITHUB_STEP_SUMMARY"
