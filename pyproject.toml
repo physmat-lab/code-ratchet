@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "code-ratchet"
+version = "0.1.0"
+description = "Zero-dependency AST anti-regression ratchet stopping AI coding agents from faking tests or introducing dependency cycles"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "SiliconProbe Lab", email = "fanmo2004@outlook.com"}]
+keywords = ["ast", "static-analysis", "ai-coding", "ci", "ratchet"]
+
+[project.scripts]
+code-ratchet = "code_ratchet.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
