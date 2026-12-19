@@ -24,6 +24,11 @@ code-ratchet . --init
 code-ratchet . --check
 ```
 
+## Live Showcase & Licensing
+
+- **Empirical Lab Portal & 4K Benchmarks**: https://physmat-lab.github.io/
+- **Commercial Licensing & Custom GPU / Optics / AI Optimization**: `fanmo2004@outlook.com`
+
 ## License
 
-MIT — SiliconProbe Lab (`fanmo2004@outlook.com`)
+MIT — MoFan · PhysMat Lab (`fanmo2004@outlook.com`)
