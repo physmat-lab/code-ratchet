@@ -1,5 +1,5 @@
 name: 'PhysMat Lab Code Ratchet (AI Agent Quality Gate)'
-description: 'Zero-dependency Python AST high-water-mark gate blocking AI coding agents from faking tests, deleting coverage, or creating circular imports.'
+description: 'Zero-dep Python AST ratchet blocking AI coding agents from faking tests or adding import cycles.'
 branding:
   icon: 'shield'
   color: 'yellow'
