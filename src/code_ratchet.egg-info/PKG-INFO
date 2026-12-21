@@ -1,0 +1,48 @@
+Metadata-Version: 2.4
+Name: code-ratchet
+Version: 0.1.1
+Summary: Zero-dependency AST anti-regression ratchet stopping AI coding agents from faking tests or introducing dependency cycles
+Author-email: PhysMat Lab <hello@physmatlab.com>
+License: MIT
+Project-URL: Homepage, https://physmatlab.com/dev/
+Project-URL: Repository, https://github.com/physmat-lab/code-ratchet
+Keywords: ast,static-analysis,ai-coding,ci,ratchet
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Dynamic: license-file
+
+# code-ratchet
+
+Zero-dependency Python AST anti-regression ratchet built for AI-assisted repositories.
+
+## Why?
+
+When coding agents iterate quickly, subtle silent regressions creep in:
+- Trivial fake tests (`assert True`, `assert 1 == 1`, empty `pass` tests)
+- Silent exception swallowing (`except: pass`)
+- Circular import tangles (Tarjan SCC cycles)
+- Runaway nesting depth & quietly deleted real unit tests
+
+`code-ratchet` locks your clean repository metrics into a monotonic `ratchet_hwm.json` ledger—metrics may only improve or hold steady; any regression fails CI immediately.
+
+## Quick Start
+
+```bash
+pip install -e .
+
+# 1. Lock your current clean baseline
+code-ratchet . --init
+
+# 2. Enforce zero-regression in CI or pre-commit
+code-ratchet . --check
+```
+
+## Live Showcase & Licensing
+
+- **Empirical Lab Portal & 4K Benchmarks**: https://physmatlab.com/
+- **Commercial Licensing & Custom GPU / Optics / AI Optimization**: `licensing@physmatlab.com`
+
+## License
+
+MIT — PhysMat Lab (`hello@physmatlab.com`)
