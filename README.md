@@ -15,7 +15,7 @@ When coding agents iterate quickly, subtle silent regressions creep in:
 ## Quick Start
 
 ```bash
-pip install -e .
+pip install code-ratchet
 
 # 1. Lock your current clean baseline
 code-ratchet . --init
@@ -24,18 +24,16 @@ code-ratchet . --init
 code-ratchet . --check
 ```
 
-## Live Showcase & Licensing
+## Instant Zero-Login MCP &amp; Team CI Guardrails
 
-- **Empirical Lab Portal & 4K Benchmarks**: https://physmatlab.com/
-- **Commercial Licensing & Custom GPU / Optics / AI Optimization**: `licensing@physmatlab.com`
+Connect `code-ratchet` directly to **Cursor, VS Code, Claude Code, or Windsurf** in 15 seconds (free single-call tier requires zero login):
+
+- **Live Browser Sandbox &amp; 1-Click IDE Install**: https://physmatlab.com/mcp.html
+- **Scalar OpenAPI 3.1 Playground**: https://physmatlab.com/docs.html
+- **GitHub Action PR Gate**: `uses: physmat-lab/mirror-guardrail-action@v1.0.0`
+- **Batch Team Tier**: $9 One-Time Starter (200 batch calls, no subscription) or $39/mo RatchetGuard Pro
+- **Enterprise &amp; Custom Optimization**: `licensing@physmatlab.com`
 
 ## License
 
 MIT — PhysMat Lab (`hello@physmatlab.com`)
----
-
-## Hosted Zero-Login MCP, Base Mainnet x402 & Pro / Enterprise Suite
-
-- **Connect Instant Remote MCP (Zero Login Free Tier)**: `https://api.physmatlab.com/mcp` — [Live Browser Sandbox & .mcp.json Setup](https://physmatlab.com/mcp.html?utm_source=github&utm_medium=readme&utm_campaign=code-ratchet)
-- **Official Base Mainnet x402 Signal & Tool Manifest**: [`https://api.physmatlab.com/.well-known/x402.json`](https://api.physmatlab.com/.well-known/x402.json) (PayAI gasless EIP-3009 USDC, `.05–.25/call` + 5 free live samples at [`/qed/v1/sample/tomo`](https://api.physmatlab.com/qed/v1/sample/tomo))
-- **Pro & Commercial Licensing**: [RatchetGuard Pro ($39/mo) · 4K PBR+SSS Studio Pack ($19–) · 5-Day GPU Roofline Audit ($3,500)](https://physmatlab.com/pricing.html?utm_source=github&utm_medium=readme&utm_campaign=code-ratchet) · [Enterprise NDA & Custom Pipelines](https://physmatlab.com/enterprise.html?utm_source=github&utm_medium=readme&utm_campaign=code-ratchet)
