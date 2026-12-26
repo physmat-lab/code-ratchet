@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "code-ratchet"
-version = "0.1.1"
+version = "0.1.2"
 description = "Zero-dependency AST anti-regression ratchet stopping AI coding agents from faking tests or introducing dependency cycles"
 readme = "README.md"
 license = {text = "MIT"}
