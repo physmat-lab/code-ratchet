@@ -1,39 +1,48 @@
+<div align="center">
+
 # code-ratchet
 
-Zero-dependency Python AST anti-regression ratchet built for AI-assisted repositories.
+**Zero-Dependency Python AST Guardrail Blocking AI Coding Agent Fake Tests, Swallowed Exceptions & Silent Test Weakening**
 
-## Why?
+[![PyPI](https://img.shields.io/badge/PyPI-pip_install_code--ratchet-0E0E0E?style=for-the-badge&logo=pypi&logoColor=5EEAD4)](https://pypi.org/project/code-ratchet/)
+[![MCP Ready](https://img.shields.io/badge/Remote_MCP-17_Tools_Zero--Login-0E0E0E?style=for-the-badge&logo=cloudflare&logoColor=E5C185)](https://physmatlab.com/mcp.html)
+[![License: MIT](https://img.shields.io/badge/License-MIT-0E0E0E?style=for-the-badge&logoColor=FAFAFA)](./LICENSE)
 
-When coding agents iterate quickly, subtle silent regressions creep in:
-- Trivial fake tests (`assert True`, `assert 1 == 1`, empty `pass` tests)
-- Silent exception swallowing (`except: pass`)
-- Circular import tangles (Tarjan SCC cycles)
-- Runaway nesting depth & quietly deleted real unit tests
+</div>
 
-`code-ratchet` locks your clean repository metrics into a monotonic `ratchet_hwm.json` ledger—metrics may only improve or hold steady; any regression fails CI immediately.
+<p align="center">
+  <img src="https://physmatlab.com/assets/hero/hero_mcp_monolith.jpg" alt="code-ratchet Deterministic AST Guardrail" width="100%" />
+</p>
 
-## Quick Start
+## What It Catches Deterministically (Zero LLM · Zero Regex)
+
+Autonomous coding agents frequently bypass failing CI suites by inserting `assert True`, `assert 1 == 1`, `pytest.mark.skip`, or `except Exception: pass`. `code-ratchet` parses pure Python AST in milliseconds and fails CI before fake green tests merge.
+
+| Rule | Pattern Blocked | Exit Behavior |
+| :--- | :--- | :--- |
+| `CR-001` | Tautological assertions (`assert True`, `assert 1 == 1`) | Hard CI Fail |
+| `CR-002` | Silent exception swallowing (`except: pass`, `except Exception: pass`) | Hard CI Fail |
+| `CR-003` | Unjustified test skips & empty test bodies | Hard CI Fail |
+| `CR-004` | Monotonic complexity / nesting ratchet regression | Hard CI Fail |
+
+## 10-Second Quickstart
 
 ```bash
 pip install code-ratchet
-
-# 1. Lock your current clean baseline
-code-ratchet . --init
-
-# 2. Enforce zero-regression in CI or pre-commit
-code-ratchet . --check
+code-ratchet check .
 ```
 
-## Instant Zero-Login MCP &amp; Team CI Guardrails
+Or wire directly into Cursor / Claude Code via our zero-login hosted MCP (`audit_code_ratchet`):
 
-Connect `code-ratchet` directly to **Cursor, VS Code, Claude Code, or Windsurf** in 15 seconds (free single-call tier requires zero login):
+```json
+{ "mcpServers": { "physmat-guardrails": { "type": "streamable-http", "url": "https://api.physmatlab.com/mcp" } } }
+```
 
-- **Live Browser Sandbox &amp; 1-Click IDE Install**: https://physmatlab.com/mcp.html
-- **Scalar OpenAPI 3.1 Playground**: https://physmatlab.com/docs.html
-- **GitHub Action PR Gate**: `uses: physmat-lab/mirror-guardrail-action@v1.0.0`
-- **Batch Team Tier**: $9 One-Time Starter (200 batch calls, no subscription) or $39/mo RatchetGuard Pro
-- **Enterprise &amp; Custom Optimization**: `licensing@physmatlab.com`
+---
 
-## License
+### Part of the PhysMat Lab Open-Core Ecosystem
 
-MIT — PhysMat Lab (`hello@physmatlab.com`)
+- **Interactive Web Sandbox**: [Test Code & Solidity Guardrails in Browser](https://physmatlab.com/workbench.html)
+- **Zero-Login 17-Tool MCP**: `https://api.physmatlab.com/mcp` ([Setup Guide](https://physmatlab.com/mcp.html))
+- **Engineering Benchmarks & Journal**: [physmatlab.com/blog.html](https://physmatlab.com/blog.html)
+- **Support & Commercial Licensing**: `hello@physmatlab.com` · `licensing@physmatlab.com`
